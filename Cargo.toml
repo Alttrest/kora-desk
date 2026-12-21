@@ -1,0 +1,15 @@
+[package]
+name = "kora-desk"
+version = "0.4.0"
+edition = "2021"
+
+[dependencies]
+iced = { version = "0.14", features = ["wgpu", "tokio", "advanced", "highlighter", "image", "svg"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde_json = "1"
+async-channel = "2"
+futures = "0.3"
+url = "2"
+toml = "0.9"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_UI_Shell"] }
+
