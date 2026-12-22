@@ -1,5 +1,7 @@
 # Kora Desk
 
+[![Windows build](https://github.com/Alttrest/kora-desk/actions/workflows/windows.yml/badge.svg)](https://github.com/Alttrest/kora-desk/actions/workflows/windows.yml)
+
 Windows 11 için Rust ve `iced` ile geliştirilmiş bağımsız bir Codex masaüstü istemcisi. Arayüz yerel olarak çizilir. Sohbet, dosya önizleme ve düzenleme aynı pencerededir.
 
 > Kora Desk, OpenAI'nin resmî Codex uygulaması değildir. Çalışmak için bilgisayarınızda kurulu ve oturum açılmış `codex` komutuna ihtiyaç duyar.
@@ -33,6 +35,8 @@ cargo build --release
 ```
 
 EXE dosyası `target/release/kora-desk.exe` konumuna yazılır. Yerel Codex CLI PATH üzerinde bulunmalıdır.
+
+Her `main` güncellemesinde ve pull request'te GitHub Actions, Windows üzerinde biçim kontrolü, release testleri ve EXE derlemesi çalıştırır. Derlenen EXE iş akışının artifact bölümünden alınabilir.
 
 ## Test ve performans
 

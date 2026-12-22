@@ -237,7 +237,7 @@ impl State {
         let init_request = bridge.request(
             "initialize",
             json!({
-                "clientInfo": {"name":"kora-desk", "title":"Kora Desk", "version":"0.4.0"},
+                "clientInfo": {"name":"kora-desk", "title":"Kora Desk", "version":"0.4.1"},
                 "capabilities": {"experimentalApi": false}
             }),
         );
@@ -1988,11 +1988,17 @@ fn quota_card(limits: &Value, c: Colors) -> Element<'static, Message> {
     let credit = limits
         .pointer("/credits/balance")
         .and_then(Value::as_str)
-        .unwrap_or("0");
+        .unwrap_or("Bilinmiyor");
     rows = rows.push(row![
         text("Krediler").size(12).color(c.text),
         Space::new().width(Length::Fill),
-        text(format!("{credit} kredi")).size(12).color(c.text)
+        text(if credit == "Bilinmiyor" {
+            credit.to_string()
+        } else {
+            format!("{credit} kredi")
+        })
+        .size(12)
+        .color(c.text)
     ]);
     rows = rows.push(
         button("Yenile")
