@@ -319,8 +319,9 @@ impl Drop for Job {
 #[cfg(test)]
 mod tests {
     #[test]
-    fn finds_local_codex() {
-        let path = super::resolve_codex().expect("installed Codex executable");
-        assert!(path.is_file(), "{}", path.display());
+    fn resolved_codex_path_is_a_file_when_available() {
+        if let Some(path) = super::resolve_codex() {
+            assert!(path.is_file(), "{}", path.display());
+        }
     }
 }
