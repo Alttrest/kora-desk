@@ -1,0 +1,29 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
+        with:
+          toolchain: stable
+          components: rustfmt
+      - name: Check formatting
+        run: cargo fmt --check
+      - name: Run release tests
+        run: cargo test --release
+      - name: Build Windows executable
+        run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KoraDesk-windows-x64
+          path: target/release/kora-desk.exe
+          if-no-files-found: error
+
